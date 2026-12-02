@@ -1,14 +1,14 @@
-# Basit Araç Testi — Dosya Düzenleyici CLI
+# File Organizer CLI
 
-Dağınık klasörlerdeki dosyaları uzantılarına göre otomatik kategorilere ayıran hafif bir Python komut satırı aracı.
+A lightweight Python command-line utility that sorts files in a target directory into categories based on their file extensions.
 
-## Özellikler
-- Ek paket kurulumu gerektirmeden Python standart kütüphanesi ile çalışır.
-- `--dry-run` parametresi ile dosyaları taşımadan önizleme yapar.
-- Aynı isimde dosya varsa üzerine yazmak yerine numaralandırarak (`dosya_1.ext`) taşır.
+## Features
+- Uses only the Python standard library with zero external dependencies.
+- Supports `--dry-run` to preview planned file moves without modifying files.
+- Prevents overwrites on name collisions by appending numeric suffixes (`file_1.ext`).
 
-## Kullanım
+## Usage
 
-Önizleme yapmak için:
+Preview changes without moving files:
 ```bash
-python organizer.py "C:\Kullanicilar\Ornek\Downloads" --dry-run
+python organizer.py "path/to/target/folder" --dry-run
