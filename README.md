@@ -1,6 +1,6 @@
 # File Organizer CLI
 
-[![Tests](https://github.com/Cinar63/file-organizer-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/Cinar63/file-organizer-cli/actions/workflows/tests.yml)
+[![Tests](https://github.com/Cinar63/file-organizer-cli/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Cinar63/file-organizer-cli/actions/workflows/tests.yml)
 
 A lightweight Python command-line utility that sorts files in a target directory into categories based on their file extensions.
 
