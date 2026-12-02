@@ -14,3 +14,6 @@ Preview changes without moving files:
 
 Organize files into category folders:
 - `python organizer.py "path/to/target/folder"`
+python organizer.py "path/to/target/folder" --config config.json --clean-empty
+
+python organizer.py "path/to/target/folder" --dry-run
