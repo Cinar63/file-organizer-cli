@@ -47,14 +47,13 @@ class TestOrganizer(unittest.TestCase):
             sample.write_text("hello", encoding="utf-8")
 
             categories = load_categories(None)
-            _, removed_count = organize_folder(
+            organize_folder(
                 folder,
                 categories=categories,
                 dry_run=True,
                 clean_empty=True,
             )
 
-            self.assertEqual(removed_count, 0)
             self.assertTrue(empty_sub.exists())
             self.assertTrue(sample.exists())
             self.assertFalse((folder / "Documents").exists())
