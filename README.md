@@ -10,5 +10,7 @@ A lightweight Python command-line utility that sorts files in a target directory
 ## Usage
 
 Preview changes without moving files:
-```bash
-python organizer.py "path/to/target/folder" --dry-run
+- `python organizer.py "path/to/target/folder" --dry-run`
+
+Organize files into category folders:
+- `python organizer.py "path/to/target/folder"`
