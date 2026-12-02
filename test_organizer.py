@@ -37,6 +37,28 @@ class TestOrganizer(unittest.TestCase):
             self.assertTrue(sample.exists())
             self.assertFalse((folder / "Documents" / "notes.txt").exists())
 
+    def test_dry_run_does_not_delete_empty_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            empty_sub = folder / "empty_folder"
+            empty_sub.mkdir()
+
+            sample = folder / "notes.txt"
+            sample.write_text("hello", encoding="utf-8")
+
+            categories = load_categories(None)
+            _, removed_count = organize_folder(
+                folder,
+                categories=categories,
+                dry_run=True,
+                clean_empty=True,
+            )
+
+            self.assertEqual(removed_count, 0)
+            self.assertTrue(empty_sub.exists())
+            self.assertTrue(sample.exists())
+            self.assertFalse((folder / "Documents").exists())
+
     def test_organize_and_handle_name_collision(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
